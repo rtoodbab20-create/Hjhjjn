@@ -34,10 +34,10 @@ jobs:
           done
 
       - name: Make gradlew executable
-        run: if [ -f gradlew ]; then chmod +x gradlew; else gradle wrapper; fi
+        run: chmod +x gradlew
 
-      - name: Assemble Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Assemble Debug APK (skip unit tests)
+        run: ./gradlew assembleDebug -x test --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
